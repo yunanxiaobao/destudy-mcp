@@ -23,7 +23,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **`search_programs` / `get_program`** | MCP Tool / SQL | 毫秒级横切筛选全德 **191 所高校 1,611 个英语硕士**（支持方向 `OR` 组合、`0` 学费过滤、冬/夏入学季、城市），输出官网链接供宿主实时核验当季章程 |
 | **`analyze_transcript_and_gpa`** | MCP Tool / Math | 支持整张成绩单解析（兼容优/良/中/及格，自动剔除合格/通过与思政体育算出**专业核心课德国绩点**），并利用德国“一位小数截断规则”反推**剩余学分刷进 2.0 / 1.9 所需均分** |
-| **`audit_ects_and_modules`** | MCP Tool / Audit | 同步折算 `180` / `240` ECTS，按德国 GI 四大支柱归类，自动拦截**将《数据结构》误填为理论计算机（*Theoretische Informatik*）**等头号拒信雷区，并给出《编译原理》《离散数学》合法拆解建议 |
+| **`audit_ects_and_modules`** | MCP Tool / Audit | 支持 **`cs`（计算机）/ `ds_ai`（数据与AI）/ `ee_it`（电气电子自动化）/ `me_auto`（机械车辆机电）** 四大方向：同步折算 `180` / `240` ECTS，自动预警**CS 缺自动机与数据结构误填、DS 缺数理统计优化、EE 缺电磁场理论、机械缺热流三门课及工程力学 TM1–TM3 拆分**等头号拒信雷区 |
 | **`generate_module_handbook_template`** | MCP Tool / Doc | 针对学校无英文教学大纲、尚未撰写课程描述的同学，一键生成含学时拆分（*Präsenzzeit / Selbststudium*）、ECTS 换算声明、章节框架与**教务签章栏**的标准英文 Markdown 草案 |
 | **`validate_cv_timeline`** | MCP Tool / Audit | 校验欧标表格简历（*Tabellarischer Lebenslauf*）从高中毕业至今是否满足 `uni-assist` 严苛的 **无断档（*lückenlos*，无 >2 个月未说明空窗期）** 要求 |
 | **`calc_study_budget`** | MCP Tool / Math | 一次算清 12 个月签证自保金（Sperrkonto）、`uni-assist` 阶梯申校费（`75€ + 30€×(n-1)`）、州学费及慕尼黑/德累斯顿/亚琛等不同城市两年真实总开销（EUR & CNY） |

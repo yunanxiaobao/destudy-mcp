@@ -38,10 +38,11 @@ def main(argv: list[str] | None = None) -> None:
     p_gpa.add_argument("--current-credits", type=float, default=None)
     p_gpa.add_argument("--remaining-credits", type=float, default=None)
 
-    p_ects = sub.add_parser("audit-ects", help="ECTS conversion & German GI pillar matching")
+    p_ects = sub.add_parser("audit-ects", help="ECTS conversion & German STEM pillar matching")
     p_ects.add_argument("--courses-json", required=True, help="JSON array of course objects")
     p_ects.add_argument("--total-credits", type=float, default=160.0)
     p_ects.add_argument("--years", type=int, default=4)
+    p_ects.add_argument("--track", default="auto", choices=["auto", "cs", "ds_ai", "ee_it", "me_auto"])
 
     p_mh = sub.add_parser("module-template", help="Generate English Module Handbook Markdown draft")
     p_mh.add_argument("--university", default="[Your University Name]")
@@ -94,7 +95,7 @@ def main(argv: list[str] | None = None) -> None:
             remaining_credits=args.remaining_credits,
         )
     elif args.cmd == "audit-ects":
-        out = core.audit_ects_and_modules(json.loads(args.courses_json), args.total_credits, args.years)
+        out = core.audit_ects_and_modules(json.loads(args.courses_json), args.total_credits, args.years, args.track)
     elif args.cmd == "module-template":
         courses = json.loads(args.courses_json) if args.courses_json else None
         out = core.generate_module_handbook_template(args.university, args.major, args.total_credits, courses=courses)

@@ -45,42 +45,144 @@ GENERAL_ED_KEYWORDS = (
     "physical education", "military", "ideological", "political",
 )
 
-# German Gesellschaft für Informatik (GI) classification heuristics + Chinese curriculum traps
-PILLAR_RULES: list[tuple[str, tuple[str, ...]]] = [
-    ("Theoretical_CS", (
-        "自动机", "形式语言", "可计算性", "计算理论", "计算复杂", "复杂度", "数理逻辑", "形式化方法",
-        "automata", "formal language", "computability", "complexity", "theory of computation",
-        "mathematical logic", "formal verification", "petri", "turing",
-    )),
-    ("Theo_Partial_Candidates", (
-        "编译原理", "编译技术", "算法设计与分析", "算法分析", "离散数学",
-        "compiler", "algorithm design", "analysis of algorithms", "discrete math",
-    )),
-    ("Mathematics", (
-        "高等数学", "微积分", "数学分析", "线性代数", "概率论", "数理统计", "随机过程",
-        "数值分析", "计算方法", "最优化", "凸优化", "复变函数", "积分变换", "常微分方程", "运筹学",
-        "calculus", "mathematical analysis", "linear algebra", "probability", "statistics",
-        "stochastic", "numerical", "optimization", "differential equation",
-    )),
-    ("Computer_Engineering", (
-        "计算机组成", "体系结构", "微机原理", "嵌入式", "数字逻辑", "数字电路", "模拟电路",
-        "电路原理", "信号与系统", "单片机", "硬件", "计算机网络", "通信原理", "芯片", "fpga", "verilog",
-        "computer organization", "computer architecture", "digital logic", "circuit",
-        "embedded", "microprocessor", "computer network", "hardware", "signals and systems",
-    )),
-    ("Practical_CS", (
-        "程序设计", "c语言", "c++", "java", "python", "面向对象", "数据结构", "操作系统",
-        "数据库", "软件工程", "人工智能", "机器学习", "深度学习", "计算机视觉", "自然语言处理",
-        "数据挖掘", "计算机图形学", "信息安全", "密码学", "分布式", "云计算", "大数据", "web",
-        "programming", "data structure", "operating system", "database", "software engineering",
-        "artificial intelligence", "machine learning", "deep learning", "computer graphics",
-        "cybersecurity", "cryptography", "distributed", "human-computer",
-    )),
-    ("Thesis_Project", (
-        "毕业设计", "毕业论文", "综合实训", "课程设计", "科研训练",
-        "bachelor thesis", "thesis", "capstone", "final project",
-    )),
-]
+# Multi-track German STEM curriculum classification & fatal Chinese syllabus blind-spot rules
+TRACK_PILLAR_RULES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
+    "cs": [
+        ("Theoretical_CS", (
+            "自动机", "形式语言", "可计算性", "计算理论", "计算复杂", "复杂度", "数理逻辑", "形式化方法",
+            "automata", "formal language", "computability", "complexity", "theory of computation",
+            "mathematical logic", "formal verification", "petri", "turing",
+        )),
+        ("Theo_Partial_Candidates", (
+            "编译原理", "编译技术", "算法设计与分析", "算法分析", "离散数学",
+            "compiler", "algorithm design", "analysis of algorithms", "discrete math",
+        )),
+        ("Mathematics", (
+            "高等数学", "微积分", "数学分析", "线性代数", "概率论", "数理统计", "随机过程",
+            "数值分析", "计算方法", "最优化", "凸优化", "复变函数", "积分变换", "常微分方程", "运筹学",
+            "calculus", "mathematical analysis", "linear algebra", "probability", "statistics",
+            "stochastic", "numerical", "optimization", "differential equation",
+        )),
+        ("Computer_Engineering", (
+            "计算机组成", "体系结构", "微机原理", "嵌入式", "数字逻辑", "数字电路", "模拟电路",
+            "电路原理", "信号与系统", "单片机", "硬件", "计算机网络", "通信原理", "芯片", "fpga", "verilog",
+            "computer organization", "computer architecture", "digital logic", "circuit",
+            "embedded", "microprocessor", "computer network", "hardware", "signals and systems",
+        )),
+        ("Practical_CS", (
+            "程序设计", "c语言", "c++", "java", "python", "面向对象", "数据结构", "操作系统",
+            "数据库", "软件工程", "人工智能", "机器学习", "深度学习", "计算机视觉", "自然语言处理",
+            "数据挖掘", "计算机图形学", "信息安全", "密码学", "分布式", "云计算", "大数据", "web",
+            "programming", "data structure", "operating system", "database", "software engineering",
+            "artificial intelligence", "machine learning", "deep learning", "computer graphics",
+            "cybersecurity", "cryptography", "distributed", "human-computer",
+        )),
+        ("Thesis_Project", (
+            "毕业设计", "毕业论文", "综合实训", "课程设计", "科研训练",
+            "bachelor thesis", "thesis", "capstone", "final project",
+        )),
+    ],
+    "ds_ai": [
+        ("Probability_Statistics_Optimization", (
+            "概率论", "数理统计", "随机过程", "统计学习", "回归分析", "时间序列", "多元统计", "贝叶斯",
+            "最优化", "凸优化", "运筹学", "数值分析", "计算方法",
+            "probability", "statistics", "stochastic", "regression", "time series", "bayesian",
+            "optimization", "convex", "numerical",
+        )),
+        ("Math_Analysis_Linear_Algebra", (
+            "高等数学", "微积分", "数学分析", "线性代数", "高等代数", "矩阵论", "离散数学", "常微分方程", "实变函数",
+            "calculus", "mathematical analysis", "linear algebra", "matrix", "discrete math", "differential equation",
+        )),
+        ("Core_ML_AI_Data", (
+            "人工智能", "机器学习", "深度学习", "数据挖掘", "数据科学", "计算机视觉", "自然语言处理",
+            "模式识别", "强化学习", "知识图谱", "信息检索", "推荐系统",
+            "artificial intelligence", "machine learning", "deep learning", "data mining", "data science",
+            "computer vision", "natural language", "pattern recognition", "reinforcement learning",
+        )),
+        ("CS_Foundations_Systems", (
+            "程序设计", "c语言", "c++", "java", "python", "面向对象", "数据结构", "算法",
+            "数据库", "操作系统", "计算机网络", "软件工程", "分布式", "大数据", "云计算",
+            "programming", "data structure", "algorithm", "database", "operating system",
+            "computer network", "software engineering", "distributed", "big data",
+        )),
+        ("Thesis_Project", (
+            "毕业设计", "毕业论文", "综合实训", "课程设计", "科研训练",
+            "bachelor thesis", "thesis", "capstone", "final project",
+        )),
+    ],
+    "ee_it": [
+        ("Electromagnetic_Fields_Physics", (
+            "电磁场", "电磁波", "电动力学", "微波技术", "天线", "大学物理", "普通物理", "半导体物理", "固体物理",
+            "electromagnetic", "maxwell", "electrodynamics", "microwave", "antenna", "physics", "semiconductor physics",
+        )),
+        ("Higher_Mathematics", (
+            "高等数学", "微积分", "数学分析", "线性代数", "复变函数", "积分变换", "概率论", "数理统计",
+            "随机过程", "常微分方程", "偏微分方程", "矢量分析", "数值分析", "计算方法",
+            "calculus", "linear algebra", "complex", "integral transform", "laplace", "fourier",
+            "probability", "statistics", "stochastic", "differential equation", "numerical",
+        )),
+        ("Circuits_and_Electronics", (
+            "电路原理", "电路分析", "电路基础", "模拟电子", "模拟电路", "模电", "数字电子", "数字电路", "数电",
+            "数字逻辑", "电力电子", "高频电子", "集成电路", "cmos", "电机学", "电力系统", "供配电", "高电压",
+            "circuit", "analog electronic", "digital electronic", "digital logic", "power electronic",
+            "integrated circuit", "electrical machine", "power system",
+        )),
+        ("Signals_Control_Communications", (
+            "信号与系统", "数字信号处理", "dsp", "自动控制", "现代控制", "控制工程", "过程控制", "运动控制",
+            "通信原理", "移动通信", "信息论", "编码理论", "传感器", "检测技术", "仪器",
+            "signals and systems", "signal processing", "control", "regelungstechnik", "communication",
+            "information theory", "sensor", "measurement",
+        )),
+        ("Embedded_Computing_Software", (
+            "程序设计", "c语言", "c++", "python", "数据结构", "微机原理", "单片机", "嵌入式",
+            "计算机组成", "计算机网络", "fpga", "verilog", "vhdl", "操作系统",
+            "programming", "microcontroller", "microprocessor", "embedded", "fpga", "computer network",
+        )),
+        ("Thesis_Project", (
+            "毕业设计", "毕业论文", "综合实训", "课程设计", "电工实习", "电子工艺实习",
+            "bachelor thesis", "thesis", "capstone", "final project",
+        )),
+    ],
+    "me_auto": [
+        ("Engineering_Mechanics_TM1_TM3", (
+            "理论力学", "静力学", "运动学", "动力学", "材料力学", "工程力学", "弹性力学", "结构力学", "振动", "有限元",
+            "statics", "strength of materials", "elastostatics", "dynamics", "kinematics",
+            "engineering mechanics", "technische mechanik", "finite element", "vibration",
+        )),
+        ("Thermo_Fluid_Heat_Transfer", (
+            "工程热力学", "热力学", "流体力学", "工程流体", "传热学", "热工基础", "空气动力学", "内燃机", "动力机械",
+            "thermodynamics", "thermodynamik", "fluid mechanics", "strömungsmechanik", "heat transfer",
+            "wärmeübertragung", "aerodynamics",
+        )),
+        ("Engineering_Mathematics", (
+            "高等数学", "微积分", "线性代数", "概率论", "数理统计", "复变函数", "积分变换",
+            "常微分方程", "偏微分方程", "数值分析", "计算方法",
+            "calculus", "linear algebra", "probability", "statistics", "differential equation", "numerical",
+        )),
+        ("Machine_Design_Materials_Manufacturing", (
+            "机械制图", "工程制图", "画法几何", "机械原理", "机械设计", "工程材料", "机械工程材料", "材料科学基础",
+            "金属工艺", "互换性", "公差", "机械制造", "制造技术", "成形", "cad", "汽车构造", "汽车理论", "汽车设计",
+            "machine design", "machine element", "maschinenelemente", "technical drawing", "materials science",
+            "werkstoffkunde", "manufacturing", "fertigungstechnik", "tolerance", "automotive", "vehicle",
+        )),
+        ("Control_Mechatronics_Electrical", (
+            "控制工程", "自动控制", "现代控制", "测试技术", "传感器", "电工", "电子技术", "电工学",
+            "机电传动", "液压", "气压", "单片机", "嵌入式", "机器人", "plc", "程序设计", "c语言", "python",
+            "control", "mechatronics", "measurement", "electrical", "hydraulics", "pneumatics", "robotics", "programming",
+        )),
+        ("Thesis_Project", (
+            "毕业设计", "毕业论文", "机械设计课程设计", "金工实习", "生产实习", "综合实训",
+            "bachelor thesis", "thesis", "capstone", "final project",
+        )),
+    ],
+}
+
+TRACK_LABELS = {
+    "cs": "Computer Science / Informatik (GI 4-Pillar Standard)",
+    "ds_ai": "Data Science / Artificial Intelligence / Machine Learning",
+    "ee_it": "Electrical Engineering & Information Technology (ETIT: 电气/电子/通信/自动化)",
+    "me_auto": "Mechanical, Automotive, Robotics & Mechatronics (Maschinenbau: 机械/车辆/机电)",
+}
 
 CITY_LIVING_EUR_MONTH: dict[str, tuple[str, int]] = {
     "munich": ("high (Munich/Frankfurt tier)", 1350),
@@ -304,48 +406,138 @@ def analyze_transcript_and_gpa(
     return out
 
 
-# ---------------------------------------------------------------- 3. ECTS Conversion & GI Module Matching
-def _classify_course_pillar(name: str, explicit_cat: str | None = None) -> str:
+# ---------------------------------------------------------------- 3. Multi-Track STEM ECTS & Module Auditor
+def _infer_track_from_courses(courses: list[dict[str, Any]]) -> str:
+    joined = " ".join(str(c.get("name", "")).lower() for c in courses)
+    if any(k in joined for k in ("理论力学", "材料力学", "机械设计", "机械原理", "工程热力学", "汽车构造", "statics", "thermodynamics", "maschinenelemente")):
+        return "me_auto"
+    if any(k in joined for k in ("电磁场", "模拟电子", "电路原理", "自动控制原理", "电力系统", "电机学", "electromagnetic", "analog electronic", "power system")) and not any(
+        k in joined for k in ("编译原理", "软件工程", "compiler", "software engineering")
+    ):
+        return "ee_it"
+    return "cs"
+
+
+def _classify_course_pillar(name: str, track: str, explicit_cat: str | None = None) -> str:
     if explicit_cat:
         return explicit_cat
     if _is_general_ed(name):
-        return "General_Ed_Non_CS"
+        return "General_Ed_Non_STEM"
     low = name.lower()
-    for pillar, keywords in PILLAR_RULES:
+    for pillar, keywords in TRACK_PILLAR_RULES[track]:
         if any(k in low for k in keywords):
             return pillar
     return "Other_Elective_or_Domain"
+
+
+def _evaluate_track_warnings(
+    track: str,
+    buckets: dict[str, dict[str, Any]],
+    mapped_courses: list[dict[str, Any]],
+    false_classifications: list[str],
+) -> list[str]:
+    warnings: list[str] = []
+    all_names_low = " ".join(c["name"].lower() for c in mapped_courses)
+
+    if track == "cs":
+        if false_classifications:
+            warnings.append(
+                f"⚠️ 致命归类雷区：你将 {false_classifications} 归入了 Theoretical_CS。德国高校（KIT/RWTH/TUD/TUM）严格规定数据结构、普通编程、数值计算不属于 Theoretische Informatik，强填会被直接判 0 学分！"
+            )
+        strict_theo_180 = buckets.get("Theoretical_CS", {}).get("ects_180_scale", 0.0)
+        strict_theo_240 = buckets.get("Theoretical_CS", {}).get("ects_240_scale", 0.0)
+        partial_theo = buckets.get("Theo_Partial_Candidates", {}).get("courses", [])
+        if strict_theo_180 < 10.0:
+            warnings.append(
+                f"⚠️ 理论计算机学分预警（留德 CS 头号拒信原因）：严格意义上的 Theoretical CS（自动机/形式语言/可计算性/复杂度/数理逻辑）仅折合 {strict_theo_180} ECTS (180制) / {strict_theo_240} ECTS (240制)，低于 KIT(15 CP)、RWTH(15-18 CP)、TUD(10 ECTS) 常见门槛。"
+            )
+            if partial_theo:
+                warnings.append(
+                    f"💡 补救提示：你修过 {partial_theo}。撰写英文课程描述时，务必如实详列其中的正规文法/有限自动机（编译原理前端）、NP完全性/规约证明（算法分析）、一阶谓词逻辑（离散数学）章节与学时占比，争取按比例折算。"
+                )
+
+    elif track == "ds_ai":
+        if false_classifications:
+            warnings.append(
+                f"⚠️ 统计与数学归类雷区：{false_classifications} 属于工程工具/编程应用课，德国 Data Science 招生委不会将其计入数理统计或高等数学学分！"
+            )
+        stat_180 = buckets.get("Probability_Statistics_Optimization", {}).get("ects_180_scale", 0.0)
+        cs_180 = buckets.get("CS_Foundations_Systems", {}).get("ects_180_scale", 0.0)
+        if stat_180 < 10.0:
+            warnings.append(
+                f"⚠️ 概率统计与优化学分偏低：当前仅折合 {stat_180} ECTS (180制)。国内计科往往只开一门 3 学分《概率论与数理统计》，申纯 Data Science（如 LMU/TUM DEA/FAU DS）常要求 12–18 ECTS 统计+优化，建议优先选计算机学院下的 AI/ML 项目或在选修课补修《随机过程》《最优化》《数理统计》。"
+            )
+        if cs_180 < 15.0:
+            warnings.append(
+                f"⚠️ 计算机系统与算法基础偏弱：当前仅折合 {cs_180} ECTS (180制)。若你是数学/统计本科跨申计算机系下的 AI 硕士（如 Saarland DSAI / Freiburg CS-AI），需重点核查是否满足数据结构算法、数据库与软件工程的最低 ECTS 要求。"
+            )
+
+    elif track == "ee_it":
+        em_courses = [
+            c["name"] for c in mapped_courses
+            if any(k in c["name"].lower() for k in ("电磁场", "电磁波", "电动力学", "微波", "electromagnetic", "maxwell", "electrodynamics"))
+        ]
+        if not em_courses:
+            warnings.append(
+                "⚠️ 电磁场理论缺失预警（留德 EE/ETIT 头号拒信/补课雷区）：未检测到《电磁场与电磁波 / 工程电磁场》（Elektromagnetische Felder / Maxwell-Gleichungen）！国内自动化/部分电子信息方向常未必修电磁场，而 RWTH Aachen、KIT、TUM、TU Darmstadt 电气学院普遍将其列为核心硬指标（常要求 6–10 ECTS）；若未修读，选校务必仔细排查是否可开条件录取（Auflagen）或转向偏控制/嵌入式/Mechatronics 项目，同时在《大学物理（下）》课程描述中详列麦克斯韦方程组章节学时。"
+            )
+        if not any(k in all_names_low for k in ("复变", "积分变换", "信号与系统", "complex", "laplace", "fourier", "signals")):
+            warnings.append(
+                "⚠️ 复变函数与积分变换提示：德国 ETIT 高等数学与信号类审核极看重复变函数、傅里叶与拉普拉斯变换（Laplace-/Fourier-Transformation），请确保在数学或《信号与系统》课程描述中明确写出对应章节。"
+            )
+
+    elif track == "me_auto":
+        thermo_180 = buckets.get("Thermo_Fluid_Heat_Transfer", {}).get("ects_180_scale", 0.0)
+        mech_courses = buckets.get("Engineering_Mechanics_TM1_TM3", {}).get("courses", [])
+        if thermo_180 < 8.0:
+            warnings.append(
+                f"⚠️ 热流学分严重不足预警（留德机械头号杀手）：当前《工程热力学 + 流体力学 + 传热学》（Thermodynamik / Strömungsmechanik / Wärmeübertragung）合计仅 {thermo_180} ECTS (180制)！国内『机械设计制造及其自动化』常少开或选修热流三门课，直接申 TUM Maschinenbau、RWTH、KIT、Stuttgart 极易因热流缺分被拒或背上沉重补课（Auflagen）。若只学过一门《热工基础》，务必在课程描述中清晰拆分热力学第一/第二定律与传热学章节，并优先考虑偏 Mechatronics / Robotics / 制造方向项目。"
+            )
+        if any("理论力学" in c or "工程力学" in c for c in mech_courses):
+            warnings.append(
+                "💡 德国工程力学（TM1/TM2/TM3）拆分技巧：德国高校严格按 TM1（静力学 Statik）、TM2（材料力学 Elastostatik）、TM3（运动学与动力学 Kinematik/Kinetik）三门独立核算学分！国内通常合并为《理论力学》（含静力学+运动学+动力学）和《材料力学》两门课——撰写英文课程描述与匹配表时，务必把《理论力学》明确标出 Statics 与 Dynamics 各自占用的学时比例，避免招生官漏算 TM1 或 TM3！"
+            )
+
+    return warnings
 
 
 def audit_ects_and_modules(
     courses: list[dict[str, Any]],
     total_graduation_credits: float = 160.0,
     degree_years: int = 4,
+    target_track: str = "auto",
 ) -> dict:
     """Convert Chinese credits to German ECTS (180-ECTS and 240-ECTS conventions),
-    group into German GI pillars, and flag Theoretical CS traps common in Chinese curricula.
+    group into German disciplinary pillars (`cs` | `ds_ai` | `ee_it` | `me_auto`),
+    and detect fatal Chinese curriculum blind spots before application.
     """
     if total_graduation_credits <= 0:
         raise ValueError("total_graduation_credits must be > 0")
+    norm_track = target_track.strip().lower()
+    if norm_track in ("auto", ""):
+        norm_track = _infer_track_from_courses(courses)
+    if norm_track not in TRACK_PILLAR_RULES:
+        raise ValueError(f"target_track must be one of: auto, {', '.join(TRACK_PILLAR_RULES)}")
+
     factor_180 = 180.0 / total_graduation_credits
     factor_240 = 240.0 / total_graduation_credits
     recommended_scale = 240 if degree_years >= 4 else 180
 
     buckets: dict[str, dict[str, Any]] = {}
     mapped_courses: list[dict[str, Any]] = []
-    warnings: list[str] = []
+    false_classifications: list[str] = []
 
-    false_theo_Attempting = []
     for c in courses:
         cname = str(c.get("name", "")).strip()
         cred = float(c.get("credits", 0.0) or 0.0)
         if cred <= 0 or not cname:
             continue
         user_cat = c.get("category")
-        auto_cat = _classify_course_pillar(cname)
-        # Detect classic Chinese applicant mistake: labelling Data Structures / Numerical Analysis as Theoretical CS
-        if user_cat == "Theoretical_CS" and auto_cat in ("Practical_CS", "Mathematics", "Computer_Engineering"):
-            false_theo_Attempting.append(cname)
+        auto_cat = _classify_course_pillar(cname, norm_track)
+        if norm_track == "cs" and user_cat == "Theoretical_CS" and auto_cat in ("Practical_CS", "Mathematics", "Computer_Engineering"):
+            false_classifications.append(cname)
+        elif norm_track == "ds_ai" and user_cat in ("Probability_Statistics_Optimization", "Math_Analysis_Linear_Algebra") and auto_cat == "CS_Foundations_Systems":
+            false_classifications.append(cname)
         pillar = user_cat or auto_cat
 
         ects_180 = round(cred * factor_180, 2)
@@ -365,25 +557,10 @@ def audit_ects_and_modules(
         b["ects_240_scale"] = round(b["ects_240_scale"] + ects_240, 2)
         b["courses"].append(cname)
 
-    strict_theo_180 = buckets.get("Theoretical_CS", {}).get("ects_180_scale", 0.0)
-    strict_theo_240 = buckets.get("Theoretical_CS", {}).get("ects_240_scale", 0.0)
-    partial_theo_courses = buckets.get("Theo_Partial_Candidates", {}).get("courses", [])
-
-    if false_theo_Attempting:
-        warnings.append(
-            f"⚠️ 致命归类雷区：你将 {false_theo_Attempting} 归入了 Theoretical CS。德国高校（KIT/RWTH/TUD/TUM）严格规定数据结构、普通编程、数值计算不属于 Theoretische Informatik，强填会被直接判 0 学分！"
-        )
-    if strict_theo_180 < 10.0:
-        warnings.append(
-            f"⚠️ 理论计算机学分预警（留德 CS 头号拒信原因）：你目前严格意义上的 Theoretical CS（自动机/形式语言/可计算性/复杂度/数理逻辑）仅折合 {strict_theo_180} ECTS (180制) / {strict_theo_240} ECTS (240制)，低于 KIT(15 CP)、RWTH(15-18 CP)、TUD(10 ECTS) 常见门槛。"
-        )
-        if partial_theo_courses:
-            warnings.append(
-                f"💡 补救提示：你修过 {partial_theo_courses}。在撰写英文课程描述（Module Handbook）时，必须如实详列其中的正规文法/有限自动机（编译原理前端）、NP完全性/图论证明（算法分析）、命题与谓词逻辑（离散数学）章节学时占比，部分学校允许按比例折算进理论计算机学分。"
-            )
+    warnings = _evaluate_track_warnings(norm_track, buckets, mapped_courses, false_classifications)
 
     md_lines = [
-        "| Course Name | CN Credits | ECTS (180-scale) | ECTS (240-scale) | German GI Pillar |",
+        "| Course Name | CN Credits | ECTS (180-scale) | ECTS (240-scale) | German Disciplinary Pillar |",
         "|---|---:|---:|---:|---|",
     ]
     for r in mapped_courses:
@@ -392,6 +569,8 @@ def audit_ects_and_modules(
         )
 
     return {
+        "target_track": norm_track,
+        "track_label": TRACK_LABELS[norm_track],
         "total_graduation_credits": total_graduation_credits,
         "conversion_formula": {
             "180_ects_scale": f"1 CN credit = {factor_180:.3f} ECTS (used when German uni normalizes entire Bachelor's to 180 ECTS)",

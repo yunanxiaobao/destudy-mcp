@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "destudy-mcp"
-version = "0.2.0"
+version = "0.4.0"
 description = "Zero-latency MCP Server & Agent Skill for German Master's applications (SQLite + FTS5 BM25, 1,600+ programs, deterministic calculators)"
 readme = "README.md"
 requires-python = ">=3.11"

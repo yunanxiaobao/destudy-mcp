@@ -50,8 +50,9 @@ def test_transcript_parser_and_target_gpa_simulator():
     assert single["overall"]["german_grade"] == 2.1
 
 
-def test_ects_audit_and_theoretical_cs_trap():
-    courses = [
+def test_ects_audit_across_four_stem_tracks():
+    # 1. CS track: Theoretical CS trap & Compiler partial credit rescue
+    cs_courses = [
         {"name": "高等数学", "credits": 10.0, "score": 86},
         {"name": "线性代数", "credits": 3.0, "score": 90},
         {"name": "概率论与数理统计", "credits": 3.0, "score": 85},
@@ -59,12 +60,53 @@ def test_ects_audit_and_theoretical_cs_trap():
         {"name": "编译原理", "credits": 3.5, "score": 84},
         {"name": "操作系统", "credits": 4.0, "score": 87},
     ]
-    audit = core.audit_ects_and_modules(courses, total_graduation_credits=160.0, degree_years=4)
-    assert audit["pillar_summary"]["Mathematics"]["ects_240_scale"] == 24.0
-    # Must warn about misclassifying Data Structures as Theoretical CS
-    assert any("数据结构" in w for w in audit["warnings_and_remedies"])
-    # Must suggest partial credit rescue from 编译原理
-    assert any("编译原理" in w for w in audit["warnings_and_remedies"])
+    audit_cs = core.audit_ects_and_modules(cs_courses, total_graduation_credits=160.0, target_track="cs")
+    assert audit_cs["pillar_summary"]["Mathematics"]["ects_240_scale"] == 24.0
+    assert any("数据结构" in w for w in audit_cs["warnings_and_remedies"])
+    assert any("编译原理" in w for w in audit_cs["warnings_and_remedies"])
+
+    # 2. EE/ETIT track: Automation major missing Electromagnetic Fields (电磁场)
+    ee_courses = [
+        {"name": "高等数学", "credits": 10.0},
+        {"name": "电路原理", "credits": 4.5},
+        {"name": "模拟电子技术", "credits": 4.0},
+        {"name": "数字电子技术", "credits": 3.5},
+        {"name": "自动控制原理", "credits": 4.0},
+        {"name": "信号与系统", "credits": 3.5},
+    ]
+    audit_ee = core.audit_ects_and_modules(ee_courses, total_graduation_credits=160.0, target_track="auto")
+    assert audit_ee["target_track"] == "ee_it"
+    assert any("电磁场" in w for w in audit_ee["warnings_and_remedies"])
+
+    # 3. Mechanical (Maschinenbau) track: Missing Thermo/Fluid & TM1-TM3 split guidance
+    me_courses = [
+        {"name": "高等数学", "credits": 10.0},
+        {"name": "理论力学", "credits": 4.0},
+        {"name": "材料力学", "credits": 4.0},
+        {"name": "机械原理", "credits": 3.5},
+        {"name": "机械设计", "credits": 4.0},
+        {"name": "控制工程基础", "credits": 3.0},
+    ]
+    audit_me = core.audit_ects_and_modules(me_courses, total_graduation_credits=160.0, target_track="auto")
+    assert audit_me["target_track"] == "me_auto"
+    assert any("热流" in w for w in audit_me["warnings_and_remedies"])
+    assert any("TM1" in w for w in audit_me["warnings_and_remedies"])
+
+    # 4. Data Science / AI track: Low statistics ECTS & tool course misclassification
+    ds_courses = [
+        {"name": "高等数学", "credits": 10.0},
+        {"name": "线性代数", "credits": 3.0},
+        {"name": "概率论与数理统计", "credits": 3.0},
+        {"name": "Python大数据处理", "credits": 3.0, "category": "Probability_Statistics_Optimization"},
+        {"name": "机器学习", "credits": 3.5},
+        {"name": "数据结构与算法", "credits": 4.0},
+        {"name": "数据库系统", "credits": 3.5},
+        {"name": "软件工程", "credits": 3.0},
+        {"name": "操作系统", "credits": 4.0},
+    ]
+    audit_ds = core.audit_ects_and_modules(ds_courses, total_graduation_credits=160.0, target_track="ds_ai")
+    assert any("Python大数据处理" in w for w in audit_ds["warnings_and_remedies"])
+    assert any("概率统计与优化学分偏低" in w for w in audit_ds["warnings_and_remedies"])
 
 
 def test_module_handbook_generator_and_cv_validator():

@@ -131,20 +131,25 @@ def audit_ects_and_modules(
     courses: list[dict[str, Any]],
     total_graduation_credits: float = 160.0,
     degree_years: int = 4,
+    target_track: str = "auto",
 ) -> dict:
     """Convert Chinese undergraduate credits into German ECTS (both 180-ECTS and 240-ECTS scales),
-    categorize courses into German GI pillars (Theoretical CS, Practical CS, Computer Engineering, Math),
-    and detect fatal Chinese curriculum blind spots (e.g. missing Automata/Computability or misclassifying Data Structures).
+    categorize courses into German STEM disciplinary pillars (`cs`, `ds_ai`, `ee_it`, `me_auto`),
+    and detect fatal Chinese curriculum blind spots (e.g. missing Theoretical CS Automata, missing
+    EE Electromagnetic Fields, missing ME Thermodynamics/Fluids, or TM1/TM2/TM3 splitting).
 
     Args:
         courses: List of `{"name": "...", "credits": 4.0, "score": 85, "category": optional}`.
         total_graduation_credits: Total Chinese credits required for the Bachelor's degree (e.g. 150-170).
         degree_years: Standard duration of Bachelor's program in years (default 4).
+        target_track: `"auto"` (infer from courses), `"cs"` (Computer Science), `"ds_ai"` (Data Science / AI),
+                      `"ee_it"` (Electrical/Electronic/Automation/Comms), or `"me_auto"` (Mechanical/Automotive/Robotics/Mechatronics).
     """
     return core.audit_ects_and_modules(
         courses=courses,
         total_graduation_credits=total_graduation_credits,
         degree_years=degree_years,
+        target_track=target_track,
     )
 
 
